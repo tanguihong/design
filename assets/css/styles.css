@@ -580,7 +580,9 @@ table.data tfoot td { padding: 12px 14px; font-weight: 700; color: var(--ink); b
 
 /* ---------- 插座 ---------- */
 .socket-area { padding: 16px 18px; }
-.socket-area h3 { font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
+.socket-area .sa-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.socket-area .sa-actions { display: flex; gap: 2px; flex-shrink: 0; }
+.socket-area h3 { font-size: 14.5px; display: flex; align-items: center; gap: 8px; margin: 0; }
 .socket-area .sa-rule { font-size: 12px; color: var(--muted); margin: 5px 0 10px; line-height: 1.55; }
 .socket-pills { display: flex; flex-wrap: wrap; gap: 7px; }
 .socket-pill {

@@ -194,6 +194,12 @@
           area.items.splice(Number(el.dataset.idx), 1); save(); render(); break;
         }
         case "add-socket-area": socketAreaModal(); break;
+        case "edit-socket-area": socketAreaModal(state.sockets.find(x => x.id === el.dataset.id)); break;
+        case "del-socket-area": {
+          if (!confirm("删除该空间及其全部点位？")) break;
+          state.sockets = state.sockets.filter(x => x.id !== el.dataset.id);
+          save(); render(); toast("空间已删除"); break;
+        }
         case "export-sockets": exportSockets(); break;
 
         case "add-room": roomModal(); break;

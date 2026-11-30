@@ -583,28 +583,35 @@ function exportSockets() {
   downloadExcel("插座规划-" + date, [{ name: "插座规划", rows: socketsSheetRows() }]);
   toast("已导出插座规划 Excel");
 }
-function socketAreaModal() {
+function socketAreaModal(existing) {
+  const a = existing || {};
   openModal({
-    title: "新增空间",
-    submit: "添加",
+    title: existing ? "编辑空间" : "新增空间",
+    submit: existing ? "保存" : "添加",
     fields: [
-      { name: "area", label: "空间名称", full: true, value: "", placeholder: "如：衣帽间、家政间" },
-      { name: "rule", label: "布置规则（可选）", full: true, type: "textarea", value: "", placeholder: "如：床头两侧、空调、电动窗帘电源" }
+      { name: "area", label: "空间名称", full: true, value: a.area || "", placeholder: "如：衣帽间、家政间" },
+      { name: "rule", label: "布置规则（可选）", full: true, type: "textarea", value: a.rule || "", placeholder: "如：床头两侧、空调、电动窗帘电源" }
     ],
     onSubmit(d) {
       const area = (d.area || "").trim();
       if (!area) return false;
-      if ((state.sockets || []).some(x => x.area === area)) {
+      if ((state.sockets || []).some(x => x.area === area && x.id !== (existing && existing.id))) {
         toast("该空间已存在", false);
         return false;
       }
-      state.sockets.push({
-        id: uid("p"),
-        area: area,
-        rule: (d.rule || "").trim(),
-        items: []
-      });
-      save(); refresh(); toast("已新增空间");
+      if (existing) {
+        existing.area = area;
+        existing.rule = (d.rule || "").trim();
+        save(); refresh(); toast("空间已更新");
+      } else {
+        state.sockets.push({
+          id: uid("p"),
+          area: area,
+          rule: (d.rule || "").trim(),
+          items: []
+        });
+        save(); refresh(); toast("已新增空间");
+      }
     }
   });
 }

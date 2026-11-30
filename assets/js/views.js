@@ -553,8 +553,14 @@ function viewSockets() {
     '<div class="grid g2">' +
       state.sockets.map(a =>
         '<div class="card socket-area">' +
-          '<h3>' + esc(a.area) + ' <span class="badge">' + a.items.length + ' 点位</span></h3>' +
-          '<p class="sa-rule">' + esc(a.rule) + '</p>' +
+          '<div class="sa-top">' +
+            '<div><h3>' + esc(a.area) + ' <span class="badge">' + a.items.length + ' 点位</span></h3>' +
+              '<p class="sa-rule">' + esc(a.rule || "") + '</p></div>' +
+            '<div class="sa-actions">' +
+              '<button class="btn sm ghost" data-action="edit-socket-area" data-id="' + a.id + '">' + IC.edit + '</button>' +
+              '<button class="btn sm danger-ghost" data-action="del-socket-area" data-id="' + a.id + '">' + IC.trash + '</button>' +
+            '</div>' +
+          '</div>' +
           '<div class="socket-pills">' +
             a.items.map((it, i) =>
               '<span class="socket-pill">' + esc(it) + '<span class="x" data-action="del-socket" data-area="' + a.id + '" data-idx="' + i + '">×</span></span>'
