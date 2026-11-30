@@ -79,7 +79,7 @@ function canEdit() { return ROLE === "edit"; }
 
 /* 只读模式下允许的非变更动作，其余一律提示无权限 */
 const VIEW_ONLY_ACTIONS = new Set([
-  "connect", "disconnect", "toggle-edit", "export", "print",
+  "connect", "disconnect", "toggle-edit", "export", "export-sockets", "print",
   "std-filter", "expand-all", "collapse-all", "toggle-stage",
   "lightbox", "attachments"
 ]);

@@ -455,13 +455,156 @@ function extraEditModal(cid, xid) {
     }
   });
 }
-function doExport() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+/* ---------------- Excel 导出（SpreadsheetML，Excel / WPS 可直接打开） ---------------- */
+function excelEsc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function excelCell(v) {
+  if (typeof v === "number" && isFinite(v)) {
+    return '<Cell><Data ss:Type="Number">' + v + "</Data></Cell>";
+  }
+  return '<Cell><Data ss:Type="String">' + excelEsc(v) + "</Data></Cell>";
+}
+function excelSheet(name, rows) {
+  const safe = String(name || "Sheet").replace(/[\\/*?:\[\]]/g, "_").slice(0, 31) || "Sheet";
+  const body = (rows || []).map(row =>
+    "<Row>" + (row || []).map(excelCell).join("") + "</Row>"
+  ).join("");
+  return '<Worksheet ss:Name="' + excelEsc(safe) + '"><Table>' + body + "</Table></Worksheet>";
+}
+function downloadExcel(filename, sheets) {
+  const xml =
+    '<?xml version="1.0"?>\n' +
+    '<?mso-application progid="Excel.Sheet"?>\n' +
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"\n' +
+    ' xmlns:o="urn:schemas-microsoft-com:office:office"\n' +
+    ' xmlns:x="urn:schemas-microsoft-com:office:excel"\n' +
+    ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n' +
+    (sheets || []).map(s => excelSheet(s.name, s.rows)).join("\n") +
+    "\n</Workbook>";
+  const blob = new Blob(["\ufeff" + xml], { type: "application/vnd.ms-excel;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "家装数据备份-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.download = filename.endsWith(".xls") ? filename : filename + ".xls";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 800);
-  toast("已导出数据备份");
+}
+function socketsSheetRows() {
+  const rows = [["空间", "布置规则", "序号", "点位"]];
+  (state.sockets || []).forEach(a => {
+    const items = a.items && a.items.length ? a.items : [""];
+    items.forEach((it, i) => {
+      rows.push([a.area || "", i === 0 ? (a.rule || "") : "", i + 1, it || ""]);
+    });
+  });
+  return rows;
+}
+function buildProjectExcelSheets() {
+  const m = state.meta || {};
+  const sheets = [
+    {
+      name: "项目信息",
+      rows: [
+        ["字段", "内容"],
+        ["项目名称", m.projectName || ""],
+        ["小区", m.community || ""],
+        ["户型", m.layout || ""],
+        ["面积", m.area || ""],
+        ["收房日期", m.handoverDate || ""],
+        ["开工日期", m.startDate || ""],
+        ["目标完工", m.targetDate || ""],
+        ["预算总额", num(m.budgetTotal)],
+        ["业主", m.owner || ""],
+        ["模式", m.mode || ""],
+        ["协作", (m.collaborators || []).join("、")]
+      ]
+    },
+    { name: "插座规划", rows: socketsSheetRows() },
+    {
+      name: "预算明细",
+      rows: [["分类", "子项", "说明", "数量", "单位", "金额"]].concat(
+        (state.budget || []).map(b => [b.cat || "", b.sub || "", b.note || "", b.qty || "", b.unit || "", num(b.amount)])
+      )
+    },
+    {
+      name: "实际开支",
+      rows: [["分类", "产品", "规格", "标价", "优惠", "已付", "待付", "预算", "联系人", "付款方式", "日期", "备注"]].concat(
+        (state.expenses || []).map(e => [
+          e.cat || "", e.product || "", e.spec || "", num(e.price), num(e.discount),
+          num(e.paid), num(e.pending), num(e.budget), e.contact || "", e.method || "", e.date || "", e.note || ""
+        ])
+      )
+    },
+    {
+      name: "合同",
+      rows: [["合同名称", "乙方", "类型", "金额", "状态", "签约日", "开工", "完工", "质保", "备注"]].concat(
+        (state.contracts || []).map(c => [
+          c.name || "", c.vendor || "", c.type || "", num(c.amount), c.status || "",
+          c.signDate || "", c.startDate || "", c.endDate || "", c.warranty || "", c.note || ""
+        ])
+      )
+    },
+    {
+      name: "量房记录",
+      rows: [["区域", "梁宽", "梁下", "下沉", "门宽×高", "窗洞宽×高", "备注"]].concat(
+        (state.measure || []).map(r => [r.room || "", r.beamW || "", r.beamD || "", r.sunken || "", r.door || "", r.window || "", r.note || ""])
+      )
+    },
+    {
+      name: "阶段任务",
+      rows: [["阶段", "阶段分类", "任务", "完成", "开始", "结束", "备注"]].concat(
+        (state.stages || []).flatMap(s =>
+          (s.tasks || []).map(t => [s.name || "", s.phase || "", t.text || "", t.done ? "是" : "否", s.start || "", s.end || "", s.note || ""])
+        )
+      )
+    },
+    {
+      name: "备忘清单",
+      rows: [["内容", "完成"]].concat((state.notes || []).map(n => [n.text || "", n.done ? "是" : "否"]))
+    },
+    {
+      name: "通讯录",
+      rows: [["姓名", "角色", "电话", "备注"]].concat(
+        (state.contacts || []).map(c => [c.name || "", c.role || "", c.phone || "", c.note || ""])
+      )
+    }
+  ];
+  return sheets;
+}
+function doExport() {
+  const date = new Date().toISOString().slice(0, 10);
+  downloadExcel("家装数据导出-" + date, buildProjectExcelSheets());
+  toast("已导出 Excel");
+}
+function exportSockets() {
+  const date = new Date().toISOString().slice(0, 10);
+  downloadExcel("插座规划-" + date, [{ name: "插座规划", rows: socketsSheetRows() }]);
+  toast("已导出插座规划 Excel");
+}
+function socketAreaModal() {
+  openModal({
+    title: "新增空间",
+    submit: "添加",
+    fields: [
+      { name: "area", label: "空间名称", full: true, value: "", placeholder: "如：衣帽间、家政间" },
+      { name: "rule", label: "布置规则（可选）", full: true, type: "textarea", value: "", placeholder: "如：床头两侧、空调、电动窗帘电源" }
+    ],
+    onSubmit(d) {
+      const area = (d.area || "").trim();
+      if (!area) return false;
+      if ((state.sockets || []).some(x => x.area === area)) {
+        toast("该空间已存在", false);
+        return false;
+      }
+      state.sockets.push({
+        id: uid("p"),
+        area: area,
+        rule: (d.rule || "").trim(),
+        items: []
+      });
+      save(); refresh(); toast("已新增空间");
+    }
+  });
 }

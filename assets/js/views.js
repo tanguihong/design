@@ -152,7 +152,7 @@ function viewOverview() {
           '<div class="section-head"><h2>数据与备份</h2><span class="sub">' + (SERVER ? "已保存到项目文件夹" : "本机浏览器暂存") + '</span></div>' +
           '<p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:14px">' + (SERVER ? "项目数据保存在 data/ 目录（shared-state.json 为数据，uploads/ 为附件）。打包迁移时复制整个项目文件夹即可。" : "当前未启动服务，数据暂存在此浏览器。请通过 启动共享.command 打开，数据会保存到项目文件夹。") + '</p>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-            '<button class="btn" data-action="export">导出数据</button>' +
+            '<button class="btn" data-action="export">导出 Excel</button>' +
             '<button class="btn" data-action="import">导入数据</button>' +
             '<button class="btn danger-ghost" data-action="reset" style="border:1px solid var(--line-strong)">重置示例</button>' +
           '</div>' +
@@ -546,7 +546,10 @@ function viewEquipment() {
  *  视图：插座规划
  * ============================================================ */
 function viewSockets() {
-  return '<div class="section-head"><h2>插座与开关点位</h2><span class="sub">厨房带开关 · 哑光无边框带安全门 · 洗手间水区带防溅盒</span></div>' +
+  return '<div class="section-head"><h2>插座与开关点位</h2><span class="sub">厨房带开关 · 哑光无边框带安全门 · 洗手间水区带防溅盒</span>' +
+      '<span class="spacer"></span>' +
+      '<button class="btn sm" data-action="add-socket-area">' + IC.plus + ' 新增空间</button>' +
+      '<button class="btn sm" data-action="export-sockets">导出 Excel</button></div>' +
     '<div class="grid g2">' +
       state.sockets.map(a =>
         '<div class="card socket-area">' +

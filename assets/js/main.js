@@ -193,6 +193,8 @@
           const area = state.sockets.find(x => x.id === el.dataset.area); if (!area) break;
           area.items.splice(Number(el.dataset.idx), 1); save(); render(); break;
         }
+        case "add-socket-area": socketAreaModal(); break;
+        case "export-sockets": exportSockets(); break;
 
         case "add-room": roomModal(); break;
 
