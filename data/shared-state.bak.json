@@ -1542,8 +1542,8 @@
         },
         {
           "id": "m2",
-          "name": "安装验收 50%",
-          "amount": 14750,
+          "name": "新风进场 90%",
+          "amount": 8100,
           "due": "",
           "paid": false,
           "kind": "pay"
@@ -1552,6 +1552,20 @@
           "id": "m_c0kqvo3",
           "name": "新风验收10%",
           "amount": 900,
+          "due": "",
+          "paid": false
+        },
+        {
+          "id": "m_xxklcrc",
+          "name": "地暖进场",
+          "amount": 10702.5,
+          "due": "",
+          "paid": false
+        },
+        {
+          "id": "m_roum7hj",
+          "name": "地暖安装调试",
+          "amount": 2000,
           "due": "",
           "paid": false
         }
