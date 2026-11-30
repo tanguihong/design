@@ -1523,30 +1523,37 @@
     {
       "id": "c04",
       "name": "新风 + 地暖合同",
-      "vendor": "（待确定）",
+      "vendor": "环球悦享舒适家",
       "type": "设备采购",
-      "amount": 29500,
-      "status": "草稿",
-      "signDate": "",
+      "amount": 28800,
+      "status": "已签约",
+      "signDate": "2026-11-29",
       "startDate": "",
       "endDate": "",
-      "note": "新风 9600 + 地暖 19900，含设备与安装调试。",
+      "note": "新风 9000 + 地暖 19800，含设备与安装调试。",
       "milestones": [
         {
           "id": "m1",
-          "name": "定金 50%",
-          "amount": 14750,
+          "name": "锅炉设备",
+          "amount": 7097.5,
+          "due": "2026-11-29",
+          "paid": true,
+          "kind": "pay"
+        },
+        {
+          "id": "m2",
+          "name": "新风进场 90%",
+          "amount": 8100,
           "due": "",
           "paid": false,
           "kind": "pay"
         },
         {
-          "id": "m2",
-          "name": "安装验收 50%",
-          "amount": 14750,
+          "id": "m_c0kqvo3",
+          "name": "新风验收10%",
+          "amount": 900,
           "due": "",
-          "paid": false,
-          "kind": "pay"
+          "paid": false
         }
       ],
       "extras": [],
