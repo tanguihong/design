@@ -47,7 +47,7 @@
         {
           "id": "t0e",
           "text": "新风 / 地暖方案与报价确认",
-          "done": false
+          "done": true
         },
         {
           "id": "t0f",
@@ -1553,21 +1553,24 @@
           "name": "新风验收10%",
           "amount": 900,
           "due": "",
-          "paid": false
+          "paid": false,
+          "kind": "pay"
         },
         {
           "id": "m_xxklcrc",
           "name": "地暖进场",
           "amount": 10702.5,
           "due": "",
-          "paid": false
+          "paid": false,
+          "kind": "pay"
         },
         {
           "id": "m_roum7hj",
           "name": "地暖安装调试尾款",
           "amount": 2000,
           "due": "",
-          "paid": false
+          "paid": false,
+          "kind": "pay"
         }
       ],
       "extras": [],
