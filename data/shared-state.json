@@ -1591,7 +1591,7 @@
         {
           "id": "m1",
           "name": "定金 50%",
-          "amount": 23500,
+          "amount": 0,
           "due": "",
           "paid": false,
           "kind": "pay"
@@ -1599,7 +1599,7 @@
         {
           "id": "m2",
           "name": "安装验收 50%",
-          "amount": 23500,
+          "amount": 0,
           "due": "",
           "paid": false,
           "kind": "pay"
