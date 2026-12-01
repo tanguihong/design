@@ -52,7 +52,7 @@
         {
           "id": "t0g",
           "text": "确定自装工种、工长与各供应商",
-          "done": true
+          "done": false
         },
         {
           "id": "t_clt4ele",
@@ -913,7 +913,7 @@
       "note": "一拖六中央空调",
       "qty": "1",
       "unit": "打包",
-      "amount": 30000
+      "amount": 29999
     },
     {
       "id": "b03",
