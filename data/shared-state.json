@@ -63,6 +63,11 @@
           "id": "t_737ephc",
           "text": "新风选定签约（霍尼韦尔EFC350）",
           "done": true
+        },
+        {
+          "id": "t_edbwibp",
+          "text": "全屋定制方案确认",
+          "done": false
         }
       ]
     },
