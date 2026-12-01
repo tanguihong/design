@@ -182,7 +182,10 @@ function viewStages() {
       '<div class="task' + (t.done ? " done" : "") + '">' +
         '<span class="check" data-action="toggle-task" data-sid="' + s.id + '" data-tid="' + t.id + '">' + IC.check + '</span>' +
         '<span class="task-text">' + esc(t.text) + '</span>' +
-        '<button class="task-del" data-action="del-task" data-sid="' + s.id + '" data-tid="' + t.id + '" aria-label="删除">' + IC.trash + '</button>' +
+        '<span class="task-acts">' +
+          '<button type="button" class="task-edit" data-action="edit-task" data-sid="' + s.id + '" data-tid="' + t.id + '" title="编辑任务" aria-label="编辑">' + IC.edit + '</button>' +
+          '<button type="button" class="task-del" data-action="del-task" data-sid="' + s.id + '" data-tid="' + t.id + '" title="删除任务" aria-label="删除">' + IC.trash + '</button>' +
+        '</span>' +
       '</div>'
     ).join("");
     return '<article class="' + cardCls + '" data-card="' + s.id + '">' +

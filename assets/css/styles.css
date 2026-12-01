@@ -390,11 +390,16 @@ input, textarea, select { font-family: inherit; font-size: inherit; color: inher
 }
 .task .check svg { width: 13px; height: 13px; }
 .task.done .check { background: var(--ok); border-color: var(--ok); color: #fff; }
-.task .task-text { flex: 1; font-size: 13px; color: var(--ink-soft); transition: color .15s; }
+.task .task-text { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-soft); transition: color .15s; }
 .task.done .task-text { color: var(--muted-2); text-decoration: line-through; text-decoration-color: var(--muted-2); }
-.task .task-del { opacity: 0; color: var(--muted); padding: 2px; border: none; background: none; transition: opacity .15s, color .15s; }
-.task:hover .task-del { opacity: 1; }
-.task .task-del:hover { color: var(--danger); }
+.task .task-acts { flex: 0 0 auto; display: flex; gap: 6px; }
+.task .task-edit, .task .task-del {
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line);
+  background: #fff; color: var(--muted); display: grid; place-items: center; cursor: pointer; transition: all .15s;
+}
+.task .task-edit:hover { color: var(--accent, #52715c); border-color: currentColor; }
+.task .task-del:hover { color: var(--danger); border-color: currentColor; }
+.task .task-edit svg, .task .task-del svg { width: 15px; height: 15px; }
 .task.done .task-text::after { content: ""; }
 .add-task { display: flex; gap: 8px; margin-top: 10px; }
 .add-task input {

@@ -208,6 +208,25 @@ function addTask(sid, text) {
   focusSel = "#add-" + sid;
   render();
 }
+function taskEditModal(sid, tid) {
+  const s = findStage(sid);
+  if (!s) return;
+  const t = s.tasks.find(x => x.id === tid);
+  if (!t) return;
+  openModal({
+    title: "编辑任务",
+    submit: "保存",
+    fields: [
+      { name: "text", label: "任务内容", full: true, value: t.text || "", placeholder: "如：水路打压试验" }
+    ],
+    onSubmit(d) {
+      const text = (d.text || "").trim();
+      if (!text) return false;
+      t.text = text;
+      save(); refresh(); toast("任务已更新");
+    }
+  });
+}
 function expenseModal(existing) {
   const e = existing || {};
   openModal({

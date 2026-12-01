@@ -34,9 +34,16 @@
           const t = s.tasks.find(x => x.id === el.dataset.tid); if (!t) break;
           t.done = !t.done; save(); render(); break;
         }
+        case "edit-task": {
+          taskEditModal(el.dataset.sid, el.dataset.tid); break;
+        }
         case "del-task": {
+          if (!confirm("删除该任务节点？")) break;
           const s = findStage(el.dataset.sid); if (!s) break;
-          s.tasks = s.tasks.filter(x => x.id !== el.dataset.tid); save(); render(); break;
+          const before = s.tasks.length;
+          s.tasks = s.tasks.filter(x => x.id !== el.dataset.tid);
+          if (s.tasks.length === before) break;
+          save(); render(); toast("已删除任务"); break;
         }
         case "add-task": {
           const wrap = el.closest(".add-task");
