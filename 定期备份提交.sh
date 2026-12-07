@@ -163,7 +163,14 @@ case "${1:-}" in
     exit 0
     ;;
   --loop)
-    # 由 --daemon 调用；循环写日志
+    # 由 --daemon 调用；循环写日志。若已有实例在运行则退出，避免重复提交/推送。
+    if [[ -f "$PIDFILE" ]]; then
+      _existing="$(cat "$PIDFILE" 2>/dev/null)"
+      if [[ -n "$_existing" && "$_existing" != "$$" ]] && kill -0 "$_existing" 2>/dev/null; then
+        echo "[$(ts)] 已有监控在运行 (PID $_existing)，本实例退出以避免重复。" >&2
+        exit 0
+      fi
+    fi
     echo $$ > "$PIDFILE"
     trap 'rm -f "$PIDFILE"; exit 0' EXIT INT TERM
     echo "[$(ts)] 开始监控，间隔 ${INTERVAL}s（有改动则提交并推送）。"
