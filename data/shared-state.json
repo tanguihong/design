@@ -1277,6 +1277,25 @@
         "order": [],
         "pay": []
       }
+    },
+    {
+      "id": "e_bdwyd9a",
+      "cat": "自装",
+      "product": "验房",
+      "spec": "1.5元/平",
+      "price": 178,
+      "discount": 0,
+      "paid": 178,
+      "pending": 0,
+      "method": "转账",
+      "contact": "装小堂周师，微信：zxt200814",
+      "date": "2026-12-03",
+      "note": "验房报告见验房收房页",
+      "attachments": {
+        "contract": [],
+        "order": [],
+        "pay": []
+      }
     }
   ],
   "contracts": [
@@ -1347,7 +1366,7 @@
       "name": "自装 · 各工种人工/辅料（分项结算）",
       "vendor": "自装（自己找工长 / 师傅）",
       "type": "施工",
-      "amount": 91450,
+      "amount": 0,
       "status": "草稿",
       "signDate": "",
       "startDate": "",
