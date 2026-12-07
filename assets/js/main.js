@@ -209,8 +209,6 @@
         }
         case "export-sockets": exportSockets(); break;
 
-        case "add-room": roomModal(); break;
-
         case "toggle-note": {
           const n = state.notes.find(x => x.id === el.dataset.id); if (!n) break;
           n.done = !n.done; save(); render(); break;
@@ -266,11 +264,6 @@
         } else if (ent === "budget") {
           const b = state.budget.find(x => x.id === inp.dataset.id);
           if (b) { b[field] = field === "amount" ? num(val) : val; save(); refresh(); }
-        } else if (ent === "meta") {
-          state.measureMeta[field] = val; save();
-        } else if (ent === "measure") {
-          const r = state.measure.find(x => x.room === inp.dataset.room);
-          if (r) { r[field] = val; save(); }
         }
         return;
       }
