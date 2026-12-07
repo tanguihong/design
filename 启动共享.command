@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 PORT="${PORT:-8777}"
 URL="http://localhost:$PORT"
 
-# 后台启动定期备份：有文件改动时以当天日期自动 git commit
+# 后台启动定期备份：有文件改动时自动提交并推送远程
 if [[ -x "./定期备份提交.sh" ]]; then
   ./定期备份提交.sh --daemon
 fi
