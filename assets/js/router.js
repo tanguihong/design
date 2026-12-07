@@ -19,7 +19,6 @@ const ROUTE_META = {
   contracts: { title: "合同管理", sub: "供应商合同、付款节点与履约进度" },
   equipment: { title: "设备选材", sub: "三大件 · 米家智能 · 全屋WiFi · 家电报价" },
   sockets: { title: "插座规划", sub: "按空间的开关插座点位清单" },
-  measure: { title: "量房记录", sub: "梁宽 / 门洞 / 下沉 / 强弱电箱实测" },
   notes: { title: "备忘清单", sub: "收房、报备、尺寸确认等事项" },
   history: { title: "修改记录", sub: "谁在何时改了什么 · 按指令用户记录" },
   share: { title: "共同管理", sub: "和男朋友一起实时维护同一份装修进度" }
@@ -61,7 +60,6 @@ const VIEWS = {
   contracts: viewContracts,
   equipment: viewEquipment,
   sockets: viewSockets,
-  measure: viewMeasure,
   notes: viewNotes,
   history: viewHistory,
   share: viewShare

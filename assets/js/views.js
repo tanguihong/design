@@ -576,44 +576,7 @@ function viewSockets() {
     '</div>';
 }
 
-/* ============================================================
- *  视图：量房记录
- * ============================================================ */
-function viewMeasure() {
-  const mm = state.measureMeta;
-  const metaFields = [
-    ["elevator", "电梯门宽 × 高"], ["fireDoor", "消防门"], ["entrance", "入户 / 入口"],
-    ["lowVoltBox", "弱电箱规格"], ["lowVoltHeight", "弱电箱距地"], ["powerBox", "配电箱规格"], ["powerHeight", "配电箱距地"]
-  ].map(f =>
-    '<div class="fg"><label>' + f[1] + '</label>' +
-      '<input data-bind="meta:' + f[0] + '" value="' + esc(mm[f[0]] || "") + '" placeholder="待测量"></div>'
-  ).join("");
-
-  const rows = state.measure.map(r =>
-    '<tr>' +
-      '<td class="strong" style="white-space:nowrap">' + esc(r.room) + '</td>' +
-      '<td><input class="cell-input measure" data-bind="measure:beamW" data-room="' + esc(r.room) + '" value="' + esc(r.beamW) + '" placeholder="mm"></td>' +
-      '<td><input class="cell-input measure" data-bind="measure:beamD" data-room="' + esc(r.room) + '" value="' + esc(r.beamD) + '" placeholder="mm"></td>' +
-      '<td><input class="cell-input measure" data-bind="measure:sunken" data-room="' + esc(r.room) + '" value="' + esc(r.sunken) + '" placeholder="mm"></td>' +
-      '<td><input class="cell-input measure" data-bind="measure:door" data-room="' + esc(r.room) + '" value="' + esc(r.door) + '" placeholder="宽×高"></td>' +
-      '<td><input class="cell-input measure" data-bind="measure:window" data-room="' + esc(r.room) + '" value="' + esc(r.window) + '" placeholder="宽×高"></td>' +
-      '<td><input class="cell-input note" data-bind="measure:note" data-room="' + esc(r.room) + '" value="' + esc(r.note) + '" placeholder="备注"></td>' +
-    '</tr>'
-  ).join("");
-
-  return '<div class="card card-pad" style="margin-bottom:18px">' +
-      '<div class="section-head"><h2>公共尺寸</h2><span class="sub">来自量房表模板</span></div>' +
-      '<div class="measure-meta">' + metaFields + '</div>' +
-    '</div>' +
-    '<div class="section-head"><h2>逐间实测</h2><span class="sub">梁宽 / 梁下 / 下沉 / 门洞 / 窗洞</span><span class="spacer"></span>' +
-      '<button class="btn sm" data-action="add-room">' + IC.plus + ' 加房间</button></div>' +
-    '<div class="card table-wrap"><table class="data measure-table"><thead><tr>' +
-      '<th>区域</th><th>梁宽</th><th>梁下</th><th>下沉</th><th>门宽 × 高</th><th>窗洞宽 × 高</th><th>备注</th>' +
-    '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p style="font-size:12px;color:var(--muted);margin-top:12px;padding-left:2px">提示：单位统一为 mm。收房时用激光测距仪逐项测量，重点记录梁位、下沉区域与强弱电箱位置。</p>';
-}
-
-/* ============================================================
+undefined/* ============================================================
  *  视图：工种准备
  * ============================================================ */
 function prepInfo() {
