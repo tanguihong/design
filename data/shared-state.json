@@ -1222,7 +1222,7 @@
     },
     {
       "id": "e04",
-      "cat": "电器",
+      "cat": "厨房电器",
       "product": "净水器",
       "spec": "松下瀧泉系列全厨大流量数显龙头双出水 800G（TK-ARNK61H）",
       "price": 4079.15,
@@ -1242,8 +1242,8 @@
     },
     {
       "id": "e_l6gbxai",
-      "cat": "自装",
-      "product": "防水隔音棉",
+      "cat": "基装",
+      "product": "水管隔音棉",
       "spec": "潜水艇一厨二卫一阳台隔音棉",
       "price": 406,
       "discount": 0,
@@ -1261,7 +1261,7 @@
     },
     {
       "id": "e_98kxd4w",
-      "cat": "自装",
+      "cat": "基装",
       "product": "监控",
       "spec": "警卫视30天免流量监控",
       "price": 232,
@@ -1515,23 +1515,27 @@
           "name": "签订合同定金（已付）",
           "amount": 2579,
           "due": "2026-12-19",
-          "paid": false
+          "paid": true,
+          "kind": "pay"
         },
         {
           "id": "m_u2388ku",
           "name": "设备进场",
           "amount": 5000,
           "due": "",
-          "paid": false
+          "paid": false,
+          "kind": "pay"
         },
         {
           "id": "m_kwdfg0k",
           "name": "调试结束",
           "amount": 1000,
           "due": "",
-          "paid": false
+          "paid": false,
+          "kind": "pay"
         }
-      ]
+      ],
+      "extras": []
     }
   ],
   "equipment": {
