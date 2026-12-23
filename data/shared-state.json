@@ -1496,6 +1496,42 @@
       ],
       "extras": [],
       "warranty": "整体质保 2 年"
+    },
+    {
+      "name": "全屋智能方案",
+      "vendor": "百度小度",
+      "type": "定制",
+      "amount": 8579,
+      "status": "已签约",
+      "signDate": "2026-12-19",
+      "startDate": "",
+      "endDate": "",
+      "warranty": "整体质保2年",
+      "note": "",
+      "id": "c_4m15xxv",
+      "milestones": [
+        {
+          "id": "m_pz6loee",
+          "name": "签订合同定金（已付）",
+          "amount": 2579,
+          "due": "2026-12-19",
+          "paid": false
+        },
+        {
+          "id": "m_u2388ku",
+          "name": "设备进场",
+          "amount": 5000,
+          "due": "",
+          "paid": false
+        },
+        {
+          "id": "m_kwdfg0k",
+          "name": "调试结束",
+          "amount": 1000,
+          "due": "",
+          "paid": false
+        }
+      ]
     }
   ],
   "equipment": {
