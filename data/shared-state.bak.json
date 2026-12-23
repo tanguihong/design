@@ -1296,6 +1296,30 @@
         "order": [],
         "pay": []
       }
+    },
+    {
+      "id": "e_k1j4wy9",
+      "cat": "定制",
+      "product": "全屋智能",
+      "spec": "全屋轻智能",
+      "price": 8579,
+      "discount": 0,
+      "paid": 2579,
+      "pending": 6000,
+      "method": "lch微信支付",
+      "contact": "居然之家汇融店百度小度",
+      "date": "2026-12-19",
+      "note": "",
+      "attachments": {
+        "contract": [],
+        "order": [],
+        "pay": [
+          {
+            "name": "微信图片_20261223141516_3585_47.jpg",
+            "url": "http://localhost:8777/uploads/c4b66f44cfcf493f9ac653c25941fa7d.jpg"
+          }
+        ]
+      }
     }
   ],
   "contracts": [
